@@ -163,9 +163,11 @@ function NRFormatter() {
 
         //Formatted output
         const output = [
-            // Read (and removed) by the Tauranga Job bookmarklet
+            // Job name and order number: read (and removed) by the Tauranga Job bookmarklet
             `<div>${escapeHtml(workOrderNumber)} ${escapeHtml(subject)}-${escapeHtml(jobNameAddress)}</div>`,
             `<div>${orderNumber}</div>`,
+            // ICP on its own line; the Tauranga Job bookmarklet puts it in the job's ICP field and removes it
+            icpNumber ? `<div>${escapeHtml(icpNumber)}</div>` : "",
 
             line(bold("Job Type:")),
             blankLine(),
